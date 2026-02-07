@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Chints </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:'Great Vibes',cursive;
+}
+
+/* slides */
+.slide{
+  display:none;
+  position:fixed;
+  inset:0;
+}
+.slide.active{display:block}
+
+/* background */
+.bg{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  z-index:-2;
+}
+
+/* overlay */
+.content{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+}
+
+h1{font-size:4.6rem;margin-bottom:20px}
+h2{font-size:3.1rem;margin-bottom:25px}
+
+input,textarea{
+  width:85%;
+  padding:18px;
+  font-size:2rem;
+  border-radius:18px;
+  border:none;
+  margin-bottom:25px;
+}
+
+button{
+  font-size:2.4rem;
+  padding:20px 55px;
+  border-radius:60px;
+  border:none;
+  cursor:pointer;
+}
+
+.yes{background:#ffeb3b}
+.no{background:#ff4d6d;color:white}
+
+/* YES NO row */
+.btn-row{
+  display:flex;
+  gap:30px;
+  position:relative;
+  margin-top:20px;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:28px;
+  animation:float 6s linear forwards;
+  color:pink;
+}
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+/* confetti */
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:10px;
+  height:10px;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg)}
+}
+</style>
+</head>
+
+<body>
+<audio id="bgMusic">
+  <source src="thistown.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PASSWORD -->
+<div class="slide active" id="lock">
+  <img src="1.jpg" class="bg">
+  <div class="content">
+    <h1>Private </h1>
+    <h2>Enter Password</h2>
+    <input type="password" id="pwd">
+    <button onclick="unlock()">Unlock </button>
+    <p id="err"></p>
+  </div>
+</div>
+
+<!-- SLIDE 1 -->
+<div class="slide" id="s1">
+  <img src="1.jpg" class="bg">
+  <div class="content">
+    <h1>Chints </h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="btn-row">
+      <button class="yes" onclick="yesClicked()">YES </button>
+      <button class="no" id="noBtn">NO </button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s2">
+  <img src="2.jpg" class="bg">
+  <div class="content">
+    <h2>When was the first time you gave me a rose? </h2>
+    <input id="a1">
+    <button onclick="check1()">Next </button>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s3">
+  <img src="3.jpg" class="bg">
+  <div class="content">
+    <h2>What was our first date like?<br>What did I wear?</h2>
+    <textarea id="a2"></textarea>
+    <button onclick="check2()">Next </button>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s4">
+  <img src="4.jpg" class="bg">
+  <div class="content">
+    <h2>That one place you avoid? </h2>
+    <input id="a3">
+    <button onclick="check3()">Next </button>
+  </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="s5">
+  <img src="5.jpg" class="bg">
+  <div class="content">
+    <h2>First song you dedicated to me? </h2>
+    <input id="a4">
+    <button onclick="check4()">Next </button>
+  </div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide" id="s6">
+  <img src="6.jpg" class="bg">
+  <div class="content">
+    <h2>You unlocked the surprise </h2>
+    <button onclick="finish()">Reveal </button>
+  </div>
+</div>
+
+<script>
+let cur=1,answers={}
+const PASSWORD="foreverus"
+
+function unlock(){
+  if(pwd.value===PASSWORD){
+    lock.classList.remove("active")
+    s1.classList.add("active")
+  }else err.innerText="Wrong password "
+}
+
+function show(n){
+  document.getElementById("s"+cur).classList.remove("active")
+  cur=n
+  document.getElementById("s"+cur).classList.add("active")
+}
+
+function yesClicked(){
+  confettiBlast()
+  setTimeout(()=>show(2),1200)
+}
+
+/* moving NO */
+const noBtn=document.getElementById("noBtn")
+noBtn.addEventListener("mouseover",moveNo)
+noBtn.addEventListener("touchstart",moveNo)
+
+function moveNo(){
+  noBtn.style.transform=
+    `translate(${Math.random()*120-60}px,${Math.random()*80-40}px)`
+}
+
+/* confetti */
+function confettiBlast(){
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div")
+    c.className="confetti"
+    c.style.left=Math.random()*100+"vw"
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`
+    document.body.appendChild(c)
+    setTimeout(()=>c.remove(),4000)
+  }
+}
+
+/* answers */
+function ok(t,w){t=t.toLowerCase();return w.every(x=>t.includes(x))}
+function check1(){answers.q1=a1.value;ok(a1.value,["vt","md"])?show(3):alert("Easy one ")}
+function check2(){answers.q2=a2.value;ok(a2.value,["birthday","grey","bowling","atria"])?show(4):alert("Details matter ")}
+function check3(){answers.q3=a3.value;a3.value.toLowerCase().includes("puppy")?show(5):alert("Nope ")}
+function check4(){answers.q4=a4.value;a4.value.toLowerCase().includes("darasaal")?show(6):alert("Think again ")}
+
+function finish(){
+  alert(
+    "HIS ANSWERS \n\n"+
+    "Q1: "+answers.q1+"\n\n"+
+    "Q2: "+answers.q2+"\n\n"+
+    "Q3: "+answers.q3+"\n\n"+
+    "Q4: "+answers.q4
+  )
+}
+
+/* hearts */
+setInterval(()=>{
+  let h=document.createElement("div")
+  h.className="heart"
+  h.innerHTML=""
+  h.style.left=Math.random()*100+"vw"
+  document.body.appendChild(h)
+  setTimeout(()=>h.remove(),6000)
+},500)
+</script>
+
+</body>
+</html>
